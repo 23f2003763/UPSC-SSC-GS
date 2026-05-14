@@ -1,0 +1,6 @@
+ollama-models/
+tools/ollama/
+server.out.log
+server.err.log
+.vercel/
+*.tmp

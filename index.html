@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modern India Course</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">MI</span>
+          <div>
+            <strong>Modern India</strong>
+            <small>Bipan Chandra course</small>
+          </div>
+        </div>
+        <div class="sidebar-stats">
+          <div><strong id="stat-progress">0%</strong><span>Progress</span></div>
+          <div><strong id="stat-accuracy">0%</strong><span>Accuracy</span></div>
+        </div>
+        <nav id="chapter-list" class="chapter-list" aria-label="Chapters"></nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button id="sidebar-toggle" class="ghost-btn" type="button">Hide Nav</button>
+          <div class="search-box">
+            <span aria-hidden="true">Search</span>
+            <input id="search-input" type="search" placeholder="question, topic, person, act, year" />
+          </div>
+          <div class="top-actions">
+            <button id="full-test-btn" class="ghost-btn" type="button">Full Test</button>
+            <button id="reset-progress-btn" class="ghost-btn danger" type="button">Reset</button>
+          </div>
+        </header>
+
+        <section class="course-hero">
+          <img id="chapter-image" alt="" />
+          <div class="hero-copy">
+            <p id="course-counts"></p>
+            <h1 id="chapter-title">Loading course...</h1>
+            <p id="chapter-summary"></p>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <article class="learning-panel">
+            <div class="module-head">
+              <div>
+                <p id="module-kicker"></p>
+                <h2 id="module-title"></h2>
+              </div>
+              <div class="module-progress">
+                <span id="slide-count"></span>
+                <progress id="slide-progress" value="0" max="100"></progress>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="learn" type="button">Learn</button>
+              <button class="tab" data-tab="cards" type="button">Flashcards</button>
+              <button class="tab" data-tab="quiz" type="button">Quiz</button>
+              <button class="tab" data-tab="test" type="button">Test</button>
+              <button class="tab" data-tab="revision" type="button">Revision</button>
+              <button class="tab" data-tab="search" type="button">Search</button>
+            </div>
+
+            <section id="learn-view" class="view active">
+              <div class="slide-stage">
+                <div class="source-strip">
+                  <img id="module-image" alt="" />
+                  <span id="source-page"></span>
+                </div>
+                <div class="slide-card">
+                  <p id="slide-type"></p>
+                  <h3 id="slide-title"></h3>
+                  <p id="slide-body"></p>
+                  <div id="slide-tags" class="tag-row"></div>
+                </div>
+              </div>
+              <div class="control-row">
+                <button id="prev-slide" type="button">Back</button>
+                <button id="mark-slide" class="primary" type="button">Mark Learned</button>
+                <button id="next-slide" type="button">Next</button>
+              </div>
+            </section>
+
+            <section id="cards-view" class="view">
+              <button id="flashcard" class="flashcard" type="button">
+                <span id="card-side">Front</span>
+                <strong id="card-front"></strong>
+                <span id="card-back"></span>
+              </button>
+              <div class="control-row">
+                <button id="prev-card" type="button">Back</button>
+                <button id="flip-card" class="primary" type="button">Flip</button>
+                <button id="next-card" type="button">Next</button>
+              </div>
+            </section>
+
+            <section id="quiz-view" class="view">
+              <div id="quiz-box" class="quiz-box"></div>
+              <div class="control-row">
+                <button id="next-quiz" class="primary" type="button">Next Question</button>
+              </div>
+            </section>
+
+            <section id="test-view" class="view">
+              <div class="test-controls">
+                <label>Scope
+                  <select id="test-scope">
+                    <option value="module">Current subchapter</option>
+                    <option value="chapter">Current chapter</option>
+                    <option value="course">Full course</option>
+                  </select>
+                </label>
+                <label>Questions
+                  <select id="test-size">
+                    <option>20</option>
+                    <option selected>50</option>
+                    <option>100</option>
+                    <option>200</option>
+                  </select>
+                </label>
+                <button id="start-test" class="primary" type="button">Start Test</button>
+              </div>
+              <div id="test-box" class="test-box"></div>
+            </section>
+
+            <section id="revision-view" class="view">
+              <div class="summary-band">
+                <strong>Summary</strong>
+                <p id="module-summary"></p>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Topic</th><th>Detail</th><th>Remember</th></tr>
+                  </thead>
+                  <tbody id="revision-table"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="search-view" class="view">
+              <div id="search-results" class="search-results"></div>
+            </section>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
